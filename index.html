@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Student Feedback System</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f5fb;
+      color: #243047;
+    }
+    header {
+      background: #244a83;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+    header h1 { margin: 0 0 8px; font-size: 27px; }
+    header p { margin: 0; }
+    main {
+      max-width: 650px;
+      margin: 28px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px #00000012;
+    }
+    h2 { color: #244a83; margin-top: 0; }
+    label {
+      display: block;
+      margin: 15px 0 6px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #cbd3df;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    button {
+      margin-top: 18px;
+      padding: 11px 20px;
+      border: 0;
+      border-radius: 6px;
+      background: #f07832;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover { background: #d96120; }
+    button.secondary { background: #667085; margin-left: 8px; }
+    #message { margin-top: 15px; font-weight: bold; color: #187447; }
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: #667085;
+      font-size: 13px;
+    }
+    @media (max-width: 600px) {
+      main { margin: 16px; padding: 18px; }
+      header h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Online Student Feedback System</h1>
+    <p>Share your feedback to improve the learning experience</p>
+  </header>
+
+  <main>
+    <h2>Student Feedback Form</h2>
+    <form id="feedbackForm">
+      <label for="studentName">Student Name</label>
+      <input id="studentName" name="studentName" type="text" required>
+
+      <label for="department">Department</label>
+      <select id="department" name="department" required>
+        <option value="">Select Department</option>
+        <option>AI & DS</option>
+        <option>CSE</option>
+        <option>ECE</option>
+        <option>EEE</option>
+        <option>Mechanical</option>
+        <option>Civil</option>
+        <option>Other</option>
+      </select>
+
+      <label for="year">Year of Study</label>
+      <select id="year" name="year" required>
+        <option value="">Select Year</option>
+        <option>First Year</option>
+        <option>Second Year</option>
+        <option>Third Year</option>
+        <option>Fourth Year</option>
+      </select>
+
+      <label for="subject">Subject / Course</label>
+      <input id="subject" name="subject" type="text" required>
+
+      <label for="rating">Overall Rating</label>
+      <select id="rating" name="rating" required>
+        <option value="">Choose Rating</option>
+        <option>Excellent</option>
+        <option>Very Good</option>
+        <option>Good</option>
+        <option>Average</option>
+        <option>Needs Improvement</option>
+      </select>
+
+      <label for="comments">Your Suggestions</label>
+      <textarea id="comments" name="comments" placeholder="Write your feedback here..." required></textarea>
+
+      <button type="submit">Submit Feedback</button>
+      <button class="secondary" type="reset">Clear Form</button>
+    </form>
+    <p id="message" role="status"></p>
+  </main>
+
+  <footer>© 2026 Online Student Feedback System | Mini Project</footer>
+
+  <script>
+    const form = document.getElementById("feedbackForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const feedback = {
+        studentName: form.studentName.value.trim(),
+        department: form.department.value,
+        year: form.year.value,
+        subject: form.subject.value.trim(),
+        rating: form.rating.value,
+        comments: form.comments.value.trim(),
+        submittedAt: new Date().toLocaleString()
+      };
+
+      const savedFeedback = JSON.parse(localStorage.getItem("studentFeedback") || "[]");
+      savedFeedback.push(feedback);
+      localStorage.setItem("studentFeedback", JSON.stringify(savedFeedback));
+
+      message.textContent = "Thank you! Your feedback has been submitted successfully.";
+      form.reset();
+    });
+
+    form.addEventListener("reset", function () {
+      message.textContent = "";
+    });
+  </script>
+</body>
+</html>
